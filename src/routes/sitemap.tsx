@@ -1,0 +1,37 @@
+import { createFileRoute } from '@tanstack/react-router'
+
+export const Route = createFileRoute('/sitemap')({
+  component: RouteComponent,
+})
+
+function RouteComponent() {
+  return (
+    <main className='min-h-screen bg-[#050505] text-white overflow-hidden'>
+      <div className='absolute inset-0 pointer-events-none'>
+        <div className='absolute top-0 left-1/2 -translate-x-1/2 w-57.5 h-26.25 rounded-full bg-[#4a372d]/18 blur-[160px]' />
+        <div className='absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(0,0,0,0.45)_100%)]' />
+      </div>
+      <div className='relative px-6 py-16 md:px-12 lg:px-24'>
+        <section className='max-w-6xl mx-auto pt-10 text-center'>
+          <div className='inline-block px-4 py-2 rounded-full border border-white/10 bg-white/5 text-sm tracking-wide text-white/70 mb-8'>Sitemap</div>
+          <h1 className='text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[0.95]'>Everything, organised beautifully.</h1>
+          <p className='mt-8 text-xl text-white/65 max-w-3xl mx-auto leading-9'>Explore every page across Perspective. Designed for clarity, navigation, and discoverability.</p>
+        </section>
+        <section className='max-w-6xl mx-auto mt-24 grid md:grid-cols-2 lg:grid-cols-4 gap-6'>
+          {([
+            ['Product', ['Home', 'How It Works', 'Features', 'Examples', 'Pricing']],
+            ['Company', ['About', 'Careers', 'Mission', 'Press', 'Contact']],
+            ['Resources', ['FAQ', 'Blog', 'Guides', 'Changelog', 'Support']],
+            ['Legal', ['Privacy Policy', 'Terms of Service', 'Cookies', 'Security', 'Sitemap']]
+          ] as [string, string[]][]).map(([category, items], i) => <div key={i} className='rounded-4xl border border-white/10 bg-white/3 backdrop-blur-2xl p-8 shadow-[0_25px_80px_rgba(0,0,0,0.28)]'>
+            <h2 className='text-2xl font-semibold tracking-tight'>{category}</h2>
+            <div className='mt-6 space-y-4'>
+              {items.map((item, j) => <div key={j} className='text-white/65 hover:text-white transition cursor-pointer'>{item}</div>)}
+            </div>
+          </div>)}
+        </section>
+        
+      </div>
+    </main>
+  )
+}

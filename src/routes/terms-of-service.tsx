@@ -1,0 +1,43 @@
+import { createFileRoute } from '@tanstack/react-router'
+
+export const Route = createFileRoute('/terms-of-service')({
+  component: RouteComponent,
+})
+
+function RouteComponent() {
+  return (
+    <main className='min-h-screen bg-[#050505] text-white'>
+      <div className='max-w-5xl mx-auto px-6 md:px-10 py-16'>
+        <header className='border-b border-white/10 pb-10'>
+          <p className='text-white/50 text-sm tracking-[0.2em] uppercase'>Legal</p>
+          <h1 className='mt-4 text-5xl md:text-7xl font-semibold tracking-tight'>Terms of Use</h1>
+          <p className='mt-6 text-xl text-white/70 leading-9'>Effective Date: 2026-01-01 · Last Updated: 2026-01-01</p>
+          <p className='mt-6 text-lg text-white/75 leading-9'>These Terms of Use govern your access to and use of Perspective. Please read them carefully. By accessing or using the service, you agree to be bound by these Terms.</p>
+        </header>
+        <section className='py-10 space-y-8 text-lg leading-9 text-white/80'>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>1. About Perspective</h2><p>Perspective is an AI-powered platform designed to help users reduce bias, challenge echo chambers, and evaluate ideas through multiple viewpoints. The service may provide summaries, balanced analyses, structured reasoning, and decision-support tools.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>2. Acceptance of Terms</h2><p>By creating an account, accessing the website, or using any feature of Perspective, you confirm that you are legally capable of entering into these Terms and agree to comply with them.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>3. Eligibility</h2><p>You must comply with applicable laws in your jurisdiction. If you are below the age required to consent to online services where you live, you may only use Perspective with appropriate parental or guardian permission where legally required.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>4. Accounts and Authentication</h2><p>Perspective currently uses Clerk for account authentication and session management. You are responsible for maintaining the security of your account, devices, and login methods. You agree to provide accurate information and to notify us if you believe your account has been compromised.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>5. Acceptable Use</h2><p>You agree not to misuse Perspective. Prohibited conduct includes:</p><ul className='mt-4 list-disc pl-8 space-y-2'><li>Violating any law or regulation</li><li>Harassing, threatening, or abusing others</li><li>Attempting to gain unauthorised access to systems or accounts</li><li>Uploading malware, malicious code, or harmful automation</li><li>Using the service for fraud, scams, deception, or impersonation</li><li>Submitting unlawful, defamatory, hateful, or abusive content</li><li>Using automated scraping or excessive requests that harm stability</li><li>Reverse engineering the service except where legally protected rights apply</li></ul></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>6. AI Outputs and Important Disclaimer</h2><p>Perspective uses AI systems and may rely on third-party models such as Gemini. AI-generated outputs may be inaccurate, incomplete, biased, outdated, or unsuitable for your circumstances. You are solely responsible for evaluating any output before relying on it.</p><p className='mt-4'>Perspective is not a substitute for professional advice. Do not rely on outputs as legal, medical, financial, tax, psychological, safety-critical, or emergency advice.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>7. User Content</h2><p>You retain responsibility for content you submit, including prompts, text, and materials. You represent that you have the right to submit such content and that doing so does not violate rights of others or applicable law.</p><p className='mt-4'>By submitting content, you grant Perspective any limited rights reasonably necessary to process that content in order to operate the service.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>8. Intellectual Property</h2><p>The Perspective name, branding, interface, software, design elements, and original content are protected by intellectual property laws. Except as expressly permitted, you may not copy, reproduce, distribute, or exploit our materials without permission.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>9. Availability of Service</h2><p>We aim to provide a reliable service but do not guarantee uninterrupted availability. Features may change, pause, or be discontinued at any time. Maintenance, outages, provider issues, or technical failures may occur.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>10. Third-Party Services</h2><p>Perspective may rely on third-party providers including Clerk for authentication and Gemini-related services for AI responses. Use of those integrated services may also be subject to their own terms and policies.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>11. Fees and Future Paid Plans</h2><p>Some features may become paid in the future. If paid plans are introduced, pricing, billing terms, refund terms, and renewal details will be clearly disclosed at that time.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>12. Suspension and Termination</h2><p>We may suspend or terminate access if we reasonably believe you violated these Terms, created risk, abused the platform, or where required by law. We may also discontinue the service at our discretion.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>13. Disclaimer of Warranties</h2><p>To the maximum extent permitted by law, Perspective is provided on an "as is" and "as available" basis without warranties of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>14. Limitation of Liability</h2><p>To the maximum extent permitted by law, Perspective and its operators shall not be liable for indirect, incidental, consequential, special, exemplary, or punitive damages, loss of profits, loss of data, or losses arising from reliance on outputs, service interruptions, or third-party failures.</p><p className='mt-4'>Where liability cannot be excluded, it shall be limited to the minimum extent permitted by law.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>15. Indemnity</h2><p>You agree to indemnify and hold harmless Perspective and its operators from claims, liabilities, damages, and expenses arising from your misuse of the service, your content, or your violation of these Terms.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>16. Privacy</h2><p>Your use of Perspective is also governed by our Privacy Policy, which explains how information is handled.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>17. Changes to Terms</h2><p>We may modify these Terms from time to time. Updated versions may be posted with a revised effective date. Continued use after changes may constitute acceptance where permitted by law.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>18. Governing Law</h2><p>These Terms shall be governed by applicable laws of the jurisdiction selected by Perspective, subject to mandatory consumer rights that cannot be waived by law.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>19. Severability</h2><p>If any provision of these Terms is found unenforceable, the remaining provisions shall continue in full force to the extent permitted by law.</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>20. Contact</h2><p>Questions regarding these Terms may be sent to legal@perspective.ai</p></div>
+          <div><h2 className='text-3xl font-semibold text-white mb-4'>Plain English Summary</h2><p>Use Perspective responsibly. Do not rely blindly on AI outputs. Respect laws and others. We may change features, suspend abuse, and are not responsible for losses caused by misuse or reliance on imperfect AI responses.</p></div>
+        </section>
+      </div>
+    </main>
+  )
+}
