@@ -10,12 +10,18 @@ export const Route = createFileRoute("/verify-email")({
 // ===== Shared Auth Layout =====
 function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-20 -left-20 w-72 h-72 bg-[#645AE1] rounded-full blur-[120px] opacity-40" />
-        <div className="absolute bottom-20 -right-20 w-80 h-80 bg-[#8B98EC] rounded-full blur-[120px] opacity-40" />
+    <main className="min-h-screen flex items-center justify-center relative overflow-hidden bg-[#050505] text-white">
+
+      {/* Ambient Background (same as main app) */}
+      <div className="absolute inset-0 -z-10 pointer-events-none">
+        <div className="absolute top-24 -left-32 w-105 h-105 rounded-full bg-[#6e5548]/10 blur-[140px]" />
+        <div className="absolute bottom-24 -right-32 w-105 h-105 rounded-full bg-[#2d241f]/20 blur-[140px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.03),transparent_40%)]" />
       </div>
-      <div className="w-full max-w-md px-4">{children}</div>
+
+      <div className="w-full max-w-md px-4">
+        {children}
+      </div>
     </main>
   );
 }
@@ -59,45 +65,45 @@ function VerifyEmailPage() {
     }
   }, [signUp, setActive, code, navigate]);
 
- const handleChange = (value: string, index: number) => {
-  if (!/^[0-9]?$/.test(value)) return;
+  const handleChange = (value: string, index: number) => {
+    if (!/^[0-9]?$/.test(value)) return;
 
-  const newCode = [...code];
-  newCode[index] = value;
-  setCode(newCode);
+    const newCode = [...code];
+    newCode[index] = value;
+    setCode(newCode);
 
-  // Show digit briefly
-  const newMasked = [...masked];
-  newMasked[index] = false;
-  setMasked(newMasked);
+    // Show digit briefly
+    const newMasked = [...masked];
+    newMasked[index] = false;
+    setMasked(newMasked);
 
-  setTimeout(() => {
-    setMasked((prev) => {
-      const updated = [...prev];
-      updated[index] = true;
-      return updated;
-    });
-  }, 500);
+    setTimeout(() => {
+      setMasked((prev) => {
+        const updated = [...prev];
+        updated[index] = true;
+        return updated;
+      });
+    }, 500);
 
-  if (value && index < 5) {
-    inputsRef.current[index + 1]?.focus();
-  }
-};
+    if (value && index < 5) {
+      inputsRef.current[index + 1]?.focus();
+    }
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
-  if (e.key === "Backspace") {
-    const newCode = [...code];
+    if (e.key === "Backspace") {
+      const newCode = [...code];
 
-    if (code[index]) {
-      newCode[index] = "";
-      setCode(newCode);
-    } else if (index > 0) {
-      inputsRef.current[index - 1]?.focus();
-      newCode[index - 1] = "";
-      setCode(newCode);
+      if (code[index]) {
+        newCode[index] = "";
+        setCode(newCode);
+      } else if (index > 0) {
+        inputsRef.current[index - 1]?.focus();
+        newCode[index - 1] = "";
+        setCode(newCode);
+      }
     }
-  }
-};
+  };
 
   const handlePaste = (e: React.ClipboardEvent) => {
     const pasted = e.clipboardData.getData("text").slice(0, 6);
@@ -119,35 +125,51 @@ function VerifyEmailPage() {
 
   if (!isLoaded || !signUp) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-white">
-        Loading...
-      </div>
+      <main className="min-h-screen flex items-center justify-center bg-[#050505] text-white relative overflow-hidden">
+
+        {/* same ambient bg */}
+        <div className="absolute inset-0 -z-10 pointer-events-none">
+          <div className="absolute top-24 -left-32 w-100 h-100 rounded-full bg-[#6e5548]/10 blur-[140px]" />
+          <div className="absolute bottom-24 -right-32 w-100 h-100 rounded-full bg-[#2d241f]/20 blur-[140px]" />
+        </div>
+
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-10 h-10 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+          <p className="text-white/40 text-sm">Loading...</p>
+        </div>
+      </main>
     );
   }
 
   return (
     <AuthLayout>
-      <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl">
+      <div className="rounded-[28px] border border-white/10 bg-white/3 backdrop-blur-2xl p-8 shadow-[0_30px_100px_rgba(0,0,0,0.6)]">
 
         {/* Header */}
-        <div className="text-center mb-6">
-          <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-linear-to-br from-[#645AE1] to-[#8B98EC] flex items-center justify-center">
-            {success ? <CheckCircle2 className="text-white w-6 h-6" /> : <Mail className="text-white w-6 h-6" />}
+        <div className="text-center mb-8">
+          <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-linear-to-br from-[#4a372d] via-[#2a211d] to-[#111111] flex items-center justify-center shadow-[0_0_40px_rgba(74,55,45,0.35)]">
+            {success ? (
+              <CheckCircle2 className="text-white w-7 h-7" />
+            ) : (
+              <Mail className="text-white w-7 h-7" />
+            )}
           </div>
-          <h2 className="text-2xl font-semibold text-white">
+
+          <h2 className="text-2xl font-semibold tracking-tight">
             {success ? "Email verified" : "Verify your email"}
           </h2>
+
           {!success && (
-            <p className="text-[#868691] text-sm mt-2">
+            <p className="text-white/40 text-sm mt-2">
               Code sent to {email.replace(/(.{2}).+(@.+)/, "$1***$2")}
             </p>
           )}
         </div>
 
         {success ? (
-          <p className="text-center text-[#868691]">Redirecting...</p>
+          <p className="text-center text-white/40">Redirecting...</p>
         ) : (
-          <div className="space-y-5">
+          <div className="space-y-6">
 
             {/* OTP */}
             <div
@@ -165,55 +187,77 @@ function VerifyEmailPage() {
                   onChange={(e) => handleChange(e.target.value, i)}
                   onKeyDown={(e) => handleKeyDown(e, i)}
                   maxLength={1}
-                  className="w-12 h-14 text-center text-lg bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/40 transition-all duration-200"
+                  className="
+                w-12 h-14 text-center text-lg
+                bg-white/4 border border-white/10 rounded-xl
+                text-white
+                focus:outline-none focus:border-[#6e5548]
+                transition-all
+              "
                 />
               ))}
             </div>
 
-            {error && <p className="text-red-400 text-sm text-center">{error}</p>}
+            {error && (
+              <p className="text-red-400 text-sm text-center">{error}</p>
+            )}
 
+            {/* Verify Button */}
             <button
               onClick={handleVerify}
               disabled={isLoading}
-              className="w-full bg-linear-to-r from-[#645AE1] to-[#8B98EC] text-white py-3 rounded-xl font-medium flex items-center justify-center gap-2 hover:scale-105 active:scale-95 transition-all disabled:opacity-70"
+              className="
+            w-full py-4 rounded-2xl
+            bg-linear-to-br from-[#4a372d] via-[#2a211d] to-[#111111]
+            border border-white/10
+            flex items-center justify-center gap-2
+            hover:scale-[1.02] active:scale-[0.98]
+            transition-all duration-300
+          "
             >
               {isLoading ? (
                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
               ) : (
                 <>
                   Verify
-                  <ArrowRight className="w-5 h-5" />
+                  <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
 
             {/* Resend */}
-            <p className="text-center text-sm text-[#868691]">
-              Didn’t receive code?{' '}
+            <p className="text-center text-sm text-white/35">
+              Didn’t receive code?{" "}
               <button
                 disabled={cooldown > 0}
                 onClick={async () => {
                   await signUp.prepareEmailAddressVerification({ strategy: "email_code" });
                   setCooldown(30);
                 }}
-                className="text-purple-400 hover:text-purple-300 disabled:opacity-50"
+                className="
+              text-[#b79d90]
+              hover:text-white
+              transition
+              disabled:opacity-40
+            "
               >
                 {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend"}
               </button>
             </p>
+
           </div>
         )}
       </div>
 
       <style>{`
-        @keyframes shake {
-          0%,100%{transform:translateX(0)}
-          25%{transform:translateX(-5px)}
-          50%{transform:translateX(5px)}
-          75%{transform:translateX(-5px)}
-        }
-        .animate-shake{animation:shake 0.3s}
-      `}</style>
+    @keyframes shake {
+      0%,100%{transform:translateX(0)}
+      25%{transform:translateX(-4px)}
+      50%{transform:translateX(4px)}
+      75%{transform:translateX(-4px)}
+    }
+    .animate-shake{animation:shake 0.3s}
+  `}</style>
     </AuthLayout>
   );
 }

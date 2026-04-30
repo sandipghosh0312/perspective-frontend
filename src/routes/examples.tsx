@@ -1,12 +1,24 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { SignInButton, useAuth } from '@clerk/clerk-react';
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/examples')({
   component: RouteComponent,
 })
 
 function RouteComponent() {
+  const { isSignedIn } = useAuth();
+  const navigate = useNavigate();
+
+  const handleTryPrompt = (text: string) => {
+    localStorage.setItem("prefill_prompt", text);
+    navigate({ to: "/" });
+  };
+
   return (
     <main className='min-h-screen bg-[#050505] text-white overflow-hidden'>
+      <SignInButton mode="modal">
+        <button id="trigger-signin" className="hidden" />
+      </SignInButton>
       <div className='absolute inset-0 pointer-events-none'>
         <div className='absolute top-0 left-1/2 -translate-x-1/ w-225 h-105 rounded-full bg-[#4a372d]/18 blur-[150px]' />
         <div className='absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(0,0,0,0.45)_100%)]' />
@@ -25,7 +37,18 @@ function RouteComponent() {
             ['Is AI a threat or an opportunity?', 'Explore employment impact, productivity gains, ethics, regulation, and economic shifts.'],
             ['Should I buy or rent a home?', 'Compare financial logic, lifestyle flexibility, maintenance, leverage, and market timing.'],
             ['Is social media helping or harming society?', 'Analyse connection benefits, mental health costs, incentives, misinformation, and behaviour change.']
-          ].map((item, i) => <div key={i} className='rounded-4xl border border-white/10 bg-white/3 backdrop-blur-2xl p-8 shadow-[0_25px_80px_rgba(0,0,0,0.28)]'><div className='text-sm text-white/35 mb-4'>EXAMPLE {i + 1}</div><h3 className='text-2xl font-medium leading-tight'>{item[0]}</h3><p className='mt-5 text-white/60 leading-8'>{item[1]}</p><button className='mt-7 px-4 py-2 rounded-full border border-white/10 text-sm text-white/70 hover:text-white hover:bg-white/4 transition'>Try this prompt</button></div>)}
+          ].map((item, i) => <div key={i} className='rounded-4xl border border-white/10 bg-white/3 backdrop-blur-2xl p-8 shadow-[0_25px_80px_rgba(0,0,0,0.28)]'><div className='text-sm text-white/35 mb-4'>EXAMPLE {i + 1}</div><h3 className='text-2xl font-medium leading-tight'>{item[0]}</h3><p className='mt-5 text-white/60 leading-8'>{item[1]}</p><button
+            onClick={() => {
+              if (isSignedIn) {
+                handleTryPrompt(`${item[0]}\n\n${item[1]}`);
+              } else {
+                document.getElementById("trigger-signin")?.click();
+              }
+            }}
+            className="mt-7 px-4 py-2 rounded-full border border-white/10 text-sm text-white/70 hover:text-white hover:bg-white/4 transition"
+          >
+            Try this prompt
+          </button></div>)}
         </section>
         <section className='max-w-6xl mx-auto mt-28 grid lg:grid-cols-2 gap-10 items-start'>
           <div>

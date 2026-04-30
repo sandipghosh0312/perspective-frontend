@@ -1,7 +1,7 @@
 import MessageBubble from '#/components/MessageBubble';
 import Navbar from '#/components/Navbar';
 import { SignedIn, SignedOut, SignInButton } from '@clerk/clerk-react';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import { motion } from "framer-motion";
@@ -30,6 +30,16 @@ function Home() {
   const [aiState, setAiState] = useState<"idle" | "thinking" | "analysing" | "done" | "error">("idle");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [isChatMode, setIsChatMode] = useState(false);
+
+  useEffect(() => {
+  const stored = localStorage.getItem("prefill_prompt");
+
+  if (stored) {
+    setPrompt(stored);
+    localStorage.removeItem("prefill_prompt"); // clean up
+  }
+}, []);
+  
 
   const fadeUp: Variants = {
     hidden: { opacity: 0, y: 28 },
@@ -373,9 +383,9 @@ function Home() {
                   </p>
                 </div>
 
-                <button className="px-7 py-4 rounded-2xl bg-white text-black font-medium hover:scale-105 transition">
+                <Link to="/signup" className="px-7 py-4 rounded-2xl bg-white text-black font-medium hover:scale-105 transition">
                   Get started free
-                </button>
+                </Link>
 
               </div>
 

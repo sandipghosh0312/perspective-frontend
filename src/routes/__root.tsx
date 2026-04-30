@@ -58,8 +58,8 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       content:
         "Break out of echo chambers. Instantly see balanced viewpoints, pros, cons, and deeper reasoning on any topic.",
     },
-    { property: "og:url", content: "https://perspectivelab.vercel.app" },
-    { property: "og:image", content: "https://perspectivelab.vercel.app/og-image.png" },
+    { property: "og:url", content: "https://perspectiveapp.vercel.app" },
+    { property: "og:image", content: "https://perspectiveapp.vercel.app/og-image.png" },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
     { property: "og:image:alt", content: "Perspective AI preview image" },
@@ -73,8 +73,8 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       content:
         "Balanced AI reasoning for any topic. Escape bias, compare arguments, and think critically.",
     },
-    { name: "twitter:image", content: "https://perspectivelab.vercel.app/og-image.png" },
-    { name: "twitter:url", content: "https://perspectivelab.vercel.app" },
+    { name: "twitter:image", content: "https://perspectiveapp.vercel.app/og-image.png" },
+    { name: "twitter:url", content: "https://perspectiveapp.vercel.app" },
     { name: "twitter:site", content: "@yourhandle" },
     { name: "twitter:creator", content: "@yourhandle" },
 
@@ -114,7 +114,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     // Canonical
     {
       rel: "canonical",
-      href: "https://perspectivelab.vercel.app",
+      href: "https://perspectiveapp.vercel.app",
     },
   ],
 }),

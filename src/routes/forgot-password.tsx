@@ -98,42 +98,70 @@ function ForgotPasswordPage() {
   }, [cooldown]);
 
   return (
-    <main className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-20 -left-20 w-72 h-72 bg-[#645AE1] rounded-full blur-[120px] opacity-40" />
-        <div className="absolute bottom-20 -right-20 w-80 h-80 bg-[#8B98EC] rounded-full blur-[120px] opacity-40" />
+    <main className="min-h-screen flex items-center justify-center relative overflow-hidden bg-[#050505] text-white">
+
+      {/* Ambient Background (same system as landing) */}
+      <div className="absolute inset-0 pointer-events-none -z-10">
+        <div className="absolute top-20 -left-32 w-105 h-105 rounded-full bg-[#6e5548]/10 blur-[140px]" />
+        <div className="absolute bottom-20 -right-32 w-105 h-105 rounded-full bg-[#2d241f]/20 blur-[140px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.03),transparent_40%)]" />
       </div>
 
       <div className="w-full max-w-md px-4">
-        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl">
 
-          <div className="text-center mb-6">
-            <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-linear-to-br from-[#645AE1] to-[#8B98EC] flex items-center justify-center">
-              {success ? <CheckCircle2 className="text-white w-6 h-6" /> : <Mail className="text-white w-6 h-6" />}
+        <div className="rounded-[28px] border border-white/10 bg-white/3 backdrop-blur-2xl p-8 shadow-[0_30px_100px_rgba(0,0,0,0.6)]">
+
+          {/* Icon */}
+          <div className="text-center mb-8">
+            <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-linear-to-br from-[#4a372d] via-[#2a211d] to-[#111111] flex items-center justify-center shadow-[0_0_40px_rgba(74,55,45,0.35)]">
+              {success ? (
+                <CheckCircle2 className="text-white w-7 h-7" />
+              ) : (
+                <Mail className="text-white w-7 h-7" />
+              )}
             </div>
-            <h2 className="text-2xl font-semibold text-white">
-              {success ? "Password reset successful" : step === "email" ? "Forgot password" : "Reset password"}
+
+            <h2 className="text-2xl font-semibold tracking-tight">
+              {success
+                ? "Password reset successful"
+                : step === "email"
+                  ? "Forgot password"
+                  : "Reset password"}
             </h2>
+
+            <p className="text-white/45 mt-2 text-sm">
+              {success
+                ? "Redirecting to sign in..."
+                : "Secure your account with a new password"}
+            </p>
           </div>
 
           {success ? (
-            <p className="text-center text-[#868691]">Redirecting to sign in...</p>
+            <p className="text-center text-white/40 text-sm">
+              Redirecting...
+            </p>
           ) : step === "email" ? (
+
             <form onSubmit={handleSendCode} className="space-y-5">
+
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white placeholder:text-[#868691] focus:outline-none focus:border-purple-500 transition-all"
                 required
                 disabled={isLoading}
+                className="w-full bg-white/4 border border-white/10 rounded-2xl py-4 px-5 text-white placeholder:text-white/25 focus:outline-none focus:border-[#6e5548] transition-all"
               />
-              {error && <p className="text-red-400 text-sm text-center">{error}</p>}
-              <button 
-                type="submit" 
+
+              {error && (
+                <p className="text-red-400 text-sm text-center">{error}</p>
+              )}
+
+              <button
+                type="submit"
                 disabled={isLoading}
-                className="w-full bg-linear-to-r from-[#645AE1] to-[#8B98EC] py-3 rounded-xl text-white hover:scale-105 transition disabled:opacity-50 disabled:hover:scale-100 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-2xl bg-linear-to-br from-[#4a372d] via-[#2a211d] to-[#111111] border border-white/10 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <>
@@ -144,24 +172,27 @@ function ForgotPasswordPage() {
                   "Send code"
                 )}
               </button>
+
             </form>
+
           ) : (
-            <div className="space-y-5">
-              <button 
-                onClick={() => setStep("email")} 
+
+            <div className="space-y-6">
+
+              <button
+                onClick={() => setStep("email")}
                 disabled={isLoading}
-                className="flex items-center gap-2 text-sm text-[#868691] hover:text-white transition"
+                className="flex items-center gap-2 text-sm text-white/40 hover:text-white transition"
               >
                 <ArrowLeft className="w-4 h-4" /> Back
               </button>
 
+              {/* OTP */}
               <div className={`flex justify-between gap-2 ${shake ? "animate-shake" : ""}`} onPaste={handlePaste}>
                 {code.map((digit, i) => (
                   <input
                     key={i}
-                    ref={(el) => {
-                      if (el) inputsRef.current[i] = el;
-                    }}
+                    ref={(el) => { if (el) inputsRef.current[i] = el; }}
                     value={digit}
                     onChange={(e) => {
                       const val = e.target.value;
@@ -171,32 +202,39 @@ function ForgotPasswordPage() {
                       setCode(newCode);
                       if (val && i < 5) inputsRef.current[i + 1]?.focus();
                     }}
-                    className="w-12 h-14 text-center bg-white/5 border border-white/10 rounded-xl text-white text-lg focus:outline-none focus:border-purple-500 transition-all"
                     maxLength={1}
                     disabled={isLoading}
+                    className="w-12 h-14 text-center bg-white/4 border border-white/10 rounded-xl text-white text-lg focus:outline-none focus:border-[#6e5548]"
                   />
                 ))}
               </div>
 
+              {/* Password */}
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="New password"
-                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white placeholder:text-[#868691] focus:outline-none focus:border-purple-500 transition-all"
                 disabled={isLoading}
+                className="w-full bg-white/4 border border-white/10 rounded-2xl py-4 px-5 text-white placeholder:text-white/25 focus:outline-none focus:border-[#6e5548]"
               />
 
-              <div className="h-2 bg-white/10 rounded-full overflow-hidden">
-                <div className="h-full bg-linear-to-r from-red-400 via-yellow-400 to-green-400 transition-all duration-300" style={{ width: `${(strength / 4) * 100}%` }} />
+              {/* Strength */}
+              <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-linear-to-r from-[#3b2a22] via-[#6e5548] to-[#b79d90] transition-all duration-300"
+                  style={{ width: `${(strength / 4) * 100}%` }}
+                />
               </div>
 
-              {error && <p className="text-red-400 text-sm text-center">{error}</p>}
+              {error && (
+                <p className="text-red-400 text-sm text-center">{error}</p>
+              )}
 
-              <button 
-                onClick={handleResetPassword} 
+              <button
+                onClick={handleResetPassword}
                 disabled={isLoading || code.some(d => d === "") || password.length < 8}
-                className="w-full bg-linear-to-r from-[#645AE1] to-[#8B98EC] py-3 rounded-xl text-white hover:scale-105 transition disabled:opacity-50 disabled:hover:scale-100 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-2xl bg-linear-to-br from-[#4a372d] via-[#2a211d] to-[#111111] border border-white/10 hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <>
@@ -208,23 +246,25 @@ function ForgotPasswordPage() {
                 )}
               </button>
 
-              <p className="text-center text-sm text-[#868691]">
+              <p className="text-center text-sm text-white/30">
                 {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend"}
               </p>
+
             </div>
           )}
         </div>
       </div>
 
       <style>{`
-        @keyframes shake {
-          0%,100%{transform:translateX(0)}
-          25%{transform:translateX(-5px)}
-          50%{transform:translateX(5px)}
-          75%{transform:translateX(-5px)}
-        }
-        .animate-shake{animation:shake 0.3s}
-      `}</style>
+    @keyframes shake {
+      0%,100%{transform:translateX(0)}
+      25%{transform:translateX(-4px)}
+      50%{transform:translateX(4px)}
+      75%{transform:translateX(-4px)}
+    }
+    .animate-shake{animation:shake 0.3s}
+  `}</style>
+
     </main>
   );
 }
