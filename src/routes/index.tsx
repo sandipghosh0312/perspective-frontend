@@ -530,5 +530,3 @@ function Home() {
     </main>
   )
 }
-
-{/* #B8A6F4 */ }
