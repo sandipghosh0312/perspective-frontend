@@ -78,7 +78,7 @@ function Home() {
     setIsChatMode(true);
 
     try {
-      const res = await fetch(process.env.BACKEND_URL!, {
+      const res = await fetch(import.meta.env.VITE_BACKEND_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
