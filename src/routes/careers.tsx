@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { COMPANY_VALUES } from '#/constants';
 
 export const Route = createFileRoute('/careers')({
   component: RouteComponent,
@@ -27,12 +28,7 @@ function RouteComponent() {
           <div>
             <h2 className='text-4xl font-semibold tracking-tight'>What we value</h2>
             <div className='mt-8 space-y-6'>
-              {[
-                ['Intellectual honesty', 'We value truth-seeking over ego and curiosity over certainty.'],
-                ['Craftsmanship', 'We care deeply about product quality, design, and user experience.'],
-                ['Ownership', 'Small teams move fast when people take responsibility.'],
-                ['Calm ambition', 'We aim high without unnecessary noise or chaos.']
-              ].map((item, i) => <div key={i} className='rounded-3xl border border-white/10 bg-white/3 backdrop-blur-2xl p-6'><h3 className='text-xl font-medium'>{item[0]}</h3><p className='mt-3 text-white/60 leading-8'>{item[1]}</p></div>)}
+              {COMPANY_VALUES.map((item, i) => <div key={i} className='rounded-3xl border border-white/10 bg-white/3 backdrop-blur-2xl p-6'><h3 className='text-xl font-medium'>{item[0]}</h3><p className='mt-3 text-white/60 leading-8'>{item[1]}</p></div>)}
             </div>
           </div>
         </section>

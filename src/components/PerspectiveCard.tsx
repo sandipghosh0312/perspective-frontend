@@ -5,7 +5,7 @@ function PerspectiveCard({
   points,
   header,
 }: {
-  type: "Pro" | "Con"
+  type: "Pro" | "Con";
   color: string;
   border: string;
   points: string[];

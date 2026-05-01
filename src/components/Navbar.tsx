@@ -2,10 +2,8 @@ import { useState, useEffect } from 'react';
 import { ArrowRight, LogIn, Menu, X } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { SignedIn, SignedOut, useAuth, UserButton } from '@clerk/clerk-react';
-
-type NavbarProps = {
-  aiState: "idle" | "thinking" | "analysing" | "done" | "error";
-};
+import { NAV_LINKS } from '#/constants';
+import type { NavbarProps } from '../../type.d.ts';
 
 const Navbar = ({ aiState }: NavbarProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -32,6 +30,7 @@ const Navbar = ({ aiState }: NavbarProps) => {
   }, []);
 
   return (
+    <>
     <header className={`left-1/2 -translate-x-1/2 z-50 flex items-center ${isSignedIn ? 'justify-between' : 'justify-evenly'} max-md:justify-between max-md:px-5 py-3 relative transition-all duration-500 ${isSignedIn
       ? "fixed top-4 w-[34%] max-sm:w-[90%] max-md:w-[70%] max-lg:w-[60%] backdrop-opacity-40 max-w-5xl rounded-full px-5 bg-linear-to-br from-[#3A3A3A]/80 via-[#111113]/90 to-[#000000] backdrop-blur-3xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
       : "md:py-5 md:backdrop-blur-2xl"
@@ -77,26 +76,13 @@ const Navbar = ({ aiState }: NavbarProps) => {
           {/* Desktop Navigation */}
           <nav className="hidden md:block">
             <ul className="flex items-center justify-between text-white gap-4 lg:gap-5 font-medium">
-              <Link to="/about">
-                <li className="nav-item cursor-pointer hover:text-gray-300 transition-colors duration-200">
-                  About
-                </li>
-              </Link>
-              <Link to="/features">
-                <li className="nav-item cursor-pointer hover:text-gray-300 transition-colors duration-200">
-                  Features
-                </li>
-              </Link>
-              <Link to="/pricing">
-                <li className="nav-item cursor-pointer hover:text-gray-300 transition-colors duration-200">
-                  Pricing
-                </li>
-              </Link>
-              <Link to="/how-it-works">
-                <li className="nav-item cursor-pointer hover:text-gray-300 transition-colors duration-200">
-                  How it works
-                </li>
-              </Link>
+              {NAV_LINKS.map((link) => (
+                <Link key={link.path} to={link.path}>
+                  <li className="nav-item cursor-pointer hover:text-gray-300 transition-colors duration-200">
+                    {link.name}
+                  </li>
+                </Link>
+              ))}
             </ul>
           </nav>
 
@@ -148,9 +134,9 @@ const Navbar = ({ aiState }: NavbarProps) => {
           </div>
         </SignedIn>
       </div>
+    </header>
 
-      {/* Mobile Menu - Same as before but with animation trigger */}
-      {/* REPLACE ONLY YOUR MOBILE MENU BLOCK WITH THIS */}
+    {/* Mobile Menu */}
 
       <SignedOut>
         <div
@@ -160,11 +146,10 @@ const Navbar = ({ aiState }: NavbarProps) => {
       ${isMenuOpen ? "visible opacity-100" : "invisible opacity-0"}
     `}
         >
-          {/* FULL SOLID BACKGROUND */}
           <div
             onClick={() => setIsMenuOpen(false)}
             className={`
-        absolute inset-0 bg-[#050505]
+        absolute inset-0 
         transition-opacity duration-300
         ${isMenuOpen ? "opacity-100" : "opacity-0"}
       `}
@@ -290,7 +275,7 @@ const Navbar = ({ aiState }: NavbarProps) => {
           </div>
         </div>
       </SignedOut>
-    </header>
+    </>
   );
 };
 

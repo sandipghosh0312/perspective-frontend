@@ -1,24 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react';
+import { FAQ_DATA } from '#/constants';
 
 export const Route = createFileRoute('/faq')({
   component: RouteComponent,
 })
 
 function RouteComponent() {
-
-  const faqs = [
-    ['What is Perspective?', 'Perspective is an AI-powered platform designed to reduce bias, challenge echo chambers, and help users evaluate questions through multiple viewpoints.'],
-    ['How is it different from normal AI chatbots?', 'Most tools optimise for direct answers. Perspective is designed for structured thinking, balanced reasoning, trade-off analysis, and nuanced decision support.'],
-    ['What powers Perspective?', 'Perspective uses Gemini behind the hood for language understanding, synthesis, and intelligent reasoning workflows.'],
-    ['Who is Perspective for?', 'Students, founders, professionals, researchers, teams, and curious individuals who want clearer thinking and better judgement.'],
-    ['Can Perspective help with life decisions?', 'Yes. While no tool should replace human judgement, Perspective can help you compare options, recognise trade-offs, and think more clearly.'],
-    ['Is there a free plan?', 'Yes. Users can begin with a free tier and upgrade later for higher limits and deeper analysis features.'],
-    ['Do you store my conversations?', 'Privacy settings and data controls depend on product version and future releases. Transparent controls are a core priority.'],
-    ['Are you hiring?', 'We are not hiring at the moment, but future opportunities may open as Perspective grows.'],
-    ['Can I use Perspective for my company or team?', 'Yes. Team plans and collaborative workflows are part of the long-term roadmap.'],
-    ['Why does Perspective matter?', 'Because modern life rewards fast opinions, while good outcomes often come from slow, balanced thinking.']
-  ];
   const [open, setOpen] = useState(0);
 
   return (
@@ -34,7 +22,7 @@ function RouteComponent() {
           <p className='mt-8 text-xl text-white/65 max-w-3xl mx-auto leading-9'>Everything you may want to know about Perspective, our mission, and how the platform works.</p>
         </section>
         <section className='max-w-4xl mx-auto mt-24 space-y-4'>
-          {faqs.map((item, i) => <div key={i} className='rounded-[1.6rem] border border-white/10 bg-white/3 backdrop-blur-2xl shadow-[0_25px_80px_rgba(0,0,0,0.28)] overflow-hidden'>
+          {FAQ_DATA.map((item, i) => <div key={i} className='rounded-[1.6rem] border border-white/10 bg-white/3 backdrop-blur-2xl shadow-[0_25px_80px_rgba(0,0,0,0.28)] overflow-hidden'>
             <button onClick={() => setOpen(open === i ? -1 : i)} className='w-full px-7 py-6 text-left flex items-center justify-between gap-6'>
               <span className='text-lg md:text-xl font-medium'>{item[0]}</span>
               <span className='text-2xl text-white/40'>{open === i ? '−' : '+'}</span>

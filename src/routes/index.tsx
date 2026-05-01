@@ -129,7 +129,7 @@ function Home() {
   };
 
   return (
-    <main className="relative min-h-screen bg-[#0b0f2a]">
+    <main className="relative min-h-screen bg-[#050505]">
       {/* Fixed Navbar */}
       <div className="fixed top-0 left-0 w-full z-30">
         <Navbar aiState={aiState} />

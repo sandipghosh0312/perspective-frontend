@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { PRICING_PLANS, PRICING_FAQ } from '#/constants';
 
 export const Route = createFileRoute('/pricing')({
   component: RouteComponent,
@@ -18,43 +19,40 @@ function RouteComponent() {
           <p className='mt-8 text-xl text-white/65 max-w-3xl mx-auto leading-9'>Choose a plan that matches your curiosity, workflow, or team. Start free and upgrade when you need deeper analysis and higher limits.</p>
         </section>
         <section className='max-w-6xl mx-auto mt-24 grid lg:grid-cols-3 gap-6'>
+          {/* Starter Plan */}
           <div className='rounded-4xl border border-white/10 bg-white/3 backdrop-blur-2xl p-8 shadow-[0_25px_80px_rgba(0,0,0,0.28)]'>
-            <div className='text-white/40 text-sm'>Starter</div>
-            <h3 className='mt-3 text-3xl font-semibold'>Free</h3>
-            <p className='mt-4 text-white/60 leading-8'>Perfect for exploring Perspective and occasional use.</p>
+            <div className='text-white/40 text-sm'>{PRICING_PLANS.starter.title}</div>
+            <h3 className='mt-3 text-3xl font-semibold'>{PRICING_PLANS.starter.price}</h3>
+            <p className='mt-4 text-white/60 leading-8'>{PRICING_PLANS.starter.description}</p>
             <ul className='mt-8 space-y-4 text-white/70'>
-              <li>• Daily limited queries</li>
-              <li>• Standard response speed</li>
-              <li>• Balanced summaries</li>
-              <li>• Basic deep dives</li>
+              {PRICING_PLANS.starter.features.map((feature, i) => (
+                <li key={i}>{feature}</li>
+              ))}
             </ul>
             <button className='mt-10 w-full py-3 rounded-full border border-white/10 hover:bg-white/4 transition'>Get Started</button>
           </div>
+          {/* Pro Plan */}
           <div className='rounded-4xl border border-[#6b4d3c]/40 bg-linear-to-b from-[#201713] to-[#0d0d0d] backdrop-blur-2xl p-8 shadow-[0_35px_120px_rgba(0,0,0,0.45)] relative overflow-hidden'>
             <div className='absolute top-4 right-4 px-3 py-1 rounded-full text-xs bg-white/10 text-white/80'>Most Popular</div>
-            <div className='text-white/40 text-sm'>Pro</div>
-            <h3 className='mt-3 text-3xl font-semibold'>$12<span className='text-lg text-white/45'>/month</span></h3>
-            <p className='mt-4 text-white/65 leading-8'>For students, professionals, and power users who think deeply.</p>
+            <div className='text-white/40 text-sm'>{PRICING_PLANS.pro.title}</div>
+            <h3 className='mt-3 text-3xl font-semibold'>{PRICING_PLANS.pro.price}<span className='text-lg text-white/45'>{PRICING_PLANS.pro.period}</span></h3>
+            <p className='mt-4 text-white/65 leading-8'>{PRICING_PLANS.pro.description}</p>
             <ul className='mt-8 space-y-4 text-white/75'>
-              <li>• Higher daily limits</li>
-              <li>• Faster responses</li>
-              <li>• Advanced deep analysis</li>
-              <li>• Priority model access</li>
-              <li>• Save conversation history</li>
-              <li>• Early feature access</li>
+              {PRICING_PLANS.pro.features.map((feature, i) => (
+                <li key={i}>{feature}</li>
+              ))}
             </ul>
             <button className='mt-10 w-full py-3 rounded-full bg-white text-black font-medium hover:scale-[1.02] transition'>Upgrade to Pro</button>
           </div>
+          {/* Team Plan */}
           <div className='rounded-4xl border border-white/10 bg-white/3 backdrop-blur-2xl p-8 shadow-[0_25px_80px_rgba(0,0,0,0.28)]'>
-            <div className='text-white/40 text-sm'>Team</div>
-            <h3 className='mt-3 text-3xl font-semibold'>Custom</h3>
-            <p className='mt-4 text-white/60 leading-8'>For organisations that need collaborative decision intelligence.</p>
+            <div className='text-white/40 text-sm'>{PRICING_PLANS.team.title}</div>
+            <h3 className='mt-3 text-3xl font-semibold'>{PRICING_PLANS.team.price}</h3>
+            <p className='mt-4 text-white/60 leading-8'>{PRICING_PLANS.team.description}</p>
             <ul className='mt-8 space-y-4 text-white/70'>
-              <li>• Shared workspaces</li>
-              <li>• Admin controls</li>
-              <li>• Team billing</li>
-              <li>• Usage analytics</li>
-              <li>• Priority support</li>
+              {PRICING_PLANS.team.features.map((feature, i) => (
+                <li key={i}>{feature}</li>
+              ))}
             </ul>
             <button className='mt-10 w-full py-3 rounded-full border border-white/10 hover:bg-white/4sition'>Contact Sales</button>
           </div>
@@ -68,9 +66,9 @@ function RouteComponent() {
           <div className='rounded-4xl border border-white/10 bg-linear-to-b from-white/5 to-white/2 backdrop-blur-2xl p-10 shadow-[0_30px_100px_rgba(0,0,0,0.35)]'>
             <h2 className='text-3xl font-semibold tracking-tight'>Frequently asked</h2>
             <div className='mt-6 space-y-5 text-white/65'>
-              <p><span className='text-white'>Can I cancel anytime?</span><br />Yes. No lock-ins.</p>
-              <p><span className='text-white'>Is there a free plan?</span><br />Yes. Start free anytime.</p>
-              <p><span className='text-white'>Do you offer student pricing?</span><br />Planned for future releases.</p>
+              {PRICING_FAQ.map((item, i) => (
+                <p key={i}><span className='text-white'>{item.question}</span><br />{item.answer}</p>
+              ))}
             </div>
           </div>
         </section>

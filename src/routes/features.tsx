@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { FEATURES_LIST, USE_CASES_GRID, CORE_ENGINE_POINTS } from '#/constants';
 
 export const Route = createFileRoute('/features')({
   component: RouteComponent,
@@ -23,14 +24,7 @@ function RouteComponent() {
           </div>
         </section>
         <section className='max-w-6xl mx-auto mt-24 grid lg:grid-cols-3 gap-6'>
-          {[
-            ['Balanced Perspectives', 'See multiple sides of complex issues rather than one-dimensional answers.'],
-            ['Structured Reasoning', 'Receive summaries, pros, concerns, and deeper analysis in a clean format.'],
-            ['Bias Reduction', 'Designed to interrupt confirmation loops and narrow thinking patterns.'],
-            ['Decision Support', 'Use Perspective for careers, business moves, purchases, and life choices.'],
-            ['Fast, Intelligent Responses', 'Powered by Gemini behind the hood for thoughtful synthesis at speed.'],
-            ['Premium Experience', 'Minimal, elegant design built for focus and long-form thinking.']
-          ].map((item, i) => <div key={i} className='rounded-4xl border border-white/10 bg-white/3 backdrop-blur-2xl p-8 shadow-[0_25px_80px_rgba(0,0,0,0.28)] hover:-translate-y-1 transition-all duration-300'><div className='text-sm text-white/35 mb-4'>0{i + 1}</div><h3 className='text-2xl font-semibold leading-tight'>{item[0]}</h3><p className='mt-5 text-white/60 leading-8'>{item[1]}</p></div>)}
+          {FEATURES_LIST.map((item, i) => <div key={i} className='rounded-4xl border border-white/10 bg-white/3 backdrop-blur-2xl p-8 shadow-[0_25px_80px_rgba(0,0,0,0.28)] hover:-translate-y-1 transition-all duration-300'><div className='text-sm text-white/35 mb-4'>0{i + 1}</div><h3 className='text-2xl font-semibold leading-tight'>{item[0]}</h3><p className='mt-5 text-white/60 leading-8'>{item[1]}</p></div>)}
         </section>
         <section className='max-w-6xl mx-auto mt-28 grid lg:grid-cols-2 gap-8 items-stretch'>
           <div className='rounded-4xl border border-[#6b4d3c]/40 bg-linear-to-b from-[#1b1411] to-[#0d0d0d] backdrop-blur-2xl p-10 shadow-[0_35px_120px_rgba(0,0,0,0.45)]'>
@@ -38,22 +32,18 @@ function RouteComponent() {
             <h2 className='mt-4 text-4xl font-semibold tracking-tight'>Think beyond the first answer.</h2>
             <p className='mt-6 text-white/65 leading-8'>Most tools stop at quick replies. Perspective goes further by surfacing trade-offs, blind spots, second-order effects, and alternative interpretations.</p>
             <ul className='mt-8 space-y-4 text-white/75'>
-              <li>• Compare upside vs downside</li>
-              <li>• Recognise hidden assumptions</li>
-              <li>• Explore long-term consequences</li>
-              <li>• Improve judgement quality</li>
+              {CORE_ENGINE_POINTS.map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
             </ul>
           </div>
           <div className='rounded-4xl border border-white/10 bg-white/3 backdrop-blur-2xl p-10 shadow-[0_30px_100px_rgba(0,0,0,0.35)]'>
             <div className='text-sm text-white/40'>Use Cases</div>
             <h2 className='mt-4 text-4xl font-semibold tracking-tight'>Useful every day.</h2>
             <div className='mt-8 grid sm:grid-cols-2 gap-4 text-white/70'>
-              <div className='rounded-2xl bg-white/3 p-5'>Career decisions</div>
-              <div className='rounded-2xl bg-white/3 p-5'>University choices</div>
-              <div className='rounded-2xl bg-white/3 p-5'>Startup strategy</div>
-              <div className='rounded-2xl bg-white/3 p-5'>Political topics</div>
-              <div className='rounded-2xl bg-white/3 p-5'>Relationship dilemmas</div>
-              <div className='rounded-2xl bg-white/3 p-5'>Major purchases</div>
+              {USE_CASES_GRID.map((item, i) => (
+                <div key={i} className='rounded-2xl bg-white/3 p-5'>{item}</div>
+              ))}
             </div>
           </div>
         </section>

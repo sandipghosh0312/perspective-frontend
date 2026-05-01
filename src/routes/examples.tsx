@@ -1,5 +1,6 @@
 import { SignInButton, useAuth } from '@clerk/clerk-react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { EXAMPLE_PROMPTS, USE_CASES } from '#/constants';
 
 export const Route = createFileRoute('/examples')({
   component: RouteComponent,
@@ -30,14 +31,7 @@ function RouteComponent() {
           <p className='mt-8 text-xl text-white/65 max-w-3xl leading-9'>From personal dilemmas to business strategy and world affairs, Perspective helps you examine important questions through multiple lenses.</p>
         </section>
         <section className='max-w-6xl mx-auto mt-24 grid md:grid-cols-2 gap-6'>
-          {[
-            ['Should I study abroad or stay in India?', 'Compare cost, opportunity, network effects, career upside, family factors, and long-term return.'],
-            ['Is remote work better than office work?', 'Evaluate productivity, collaboration, flexibility, culture, and management trade-offs.'],
-            ['Should I start a business now or later?', 'Understand timing, risk tolerance, capital readiness, market conditions, and opportunity cost.'],
-            ['Is AI a threat or an opportunity?', 'Explore employment impact, productivity gains, ethics, regulation, and economic shifts.'],
-            ['Should I buy or rent a home?', 'Compare financial logic, lifestyle flexibility, maintenance, leverage, and market timing.'],
-            ['Is social media helping or harming society?', 'Analyse connection benefits, mental health costs, incentives, misinformation, and behaviour change.']
-          ].map((item, i) => <div key={i} className='rounded-4xl border border-white/10 bg-white/3 backdrop-blur-2xl p-8 shadow-[0_25px_80px_rgba(0,0,0,0.28)]'><div className='text-sm text-white/35 mb-4'>EXAMPLE {i + 1}</div><h3 className='text-2xl font-medium leading-tight'>{item[0]}</h3><p className='mt-5 text-white/60 leading-8'>{item[1]}</p><button
+          {EXAMPLE_PROMPTS.map((item, i) => <div key={i} className='rounded-4xl border border-white/10 bg-white/3 backdrop-blur-2xl p-8 shadow-[0_25px_80px_rgba(0,0,0,0.28)]'><div className='text-sm text-white/35 mb-4'>EXAMPLE {i + 1}</div><h3 className='text-2xl font-medium leading-tight'>{item[0]}</h3><p className='mt-5 text-white/60 leading-8'>{item[1]}</p><button
             onClick={() => {
               if (isSignedIn) {
                 handleTryPrompt(`${item[0]}\n\n${item[1]}`);
@@ -59,12 +53,9 @@ function RouteComponent() {
           <div className='rounded-4xl border border-white/10 bg-linear-to-b from-white/5 to-white/2 backdrop-blur-2xl p-10 shadow-[0_30px_100px_rgba(0,0,0,0.35)]'>
             <h2 className='text-3xl font-semibold tracking-tight'>Use Perspective for</h2>
             <ul className='mt-6 space-y-4 text-white/65 leading-8'>
-              <li>• Career and education decisions</li>
-              <li>• Startup and business strategy</li>
-              <li>• Politics and public issues</li>
-              <li>• Relationships and life choices</li>
-              <li>• Technology trends</li>
-              <li>• Complex trade-off analysis</li>
+              {USE_CASES.map((item, i) => (
+                <li key={i}>• {item}</li>
+              ))}
             </ul>
           </div>
         </section>

@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { STEPS, DIFFERENTIATORS } from '#/constants';
 
 export const Route = createFileRoute('/how-it-works')({
   component: RouteComponent,
@@ -19,22 +20,15 @@ function RouteComponent() {
           <p className='mt-8 text-xl text-white/65 max-w-3xl leading-9'>Perspective is designed to help you move beyond one-sided answers. Ask a question, receive balanced analysis, and explore deeper reasoning in seconds.</p>
         </section>
         <section className='max-w-6xl mx-auto mt-24 grid md:grid-cols-2 lg:grid-cols-4 gap-6'>
-          {[
-            ['1. Ask Anything', 'Type a decision, dilemma, idea, trend, or controversial topic.'],
-            ['2. AI Analysis', 'Perspective uses Gemini behind the hood to analyse context, trade-offs, and multiple viewpoints.'],
-            ['3. Balanced Breakdown', 'Receive summaries, advantages, concerns, and deeper reasoning in a structured format.'],
-            ['4. Think Better', 'Use the output to make smarter decisions with greater clarity and less bias.']
-          ].map((item, i) => <div key={i} className='rounded-3xl border border-white/10 bg-white/3 backdrop-blur-2xl p-7 shadow-[0_20px_60px_rgba(0,0,0,0.25)]'><div className='text-sm text-white/40 mb-3'>STEP</div><h3 className='text-2xl font-medium leading-tight'>{item[0]}</h3><p className='mt-4 text-white/60 leading-8'>{item[1]}</p></div>)}
+          {STEPS.map((item, i) => <div key={i} className='rounded-3xl border border-white/10 bg-white/3 backdrop-blur-2xl p-7 shadow-[0_20px_60px_rgba(0,0,0,0.25)]'><div className='text-sm text-white/40 mb-3'>STEP</div><h3 className='text-2xl font-medium leading-tight'>{item[0]}</h3><p className='mt-4 text-white/60 leading-8'>{item[1]}</p></div>)}
         </section>
         <section className='max-w-6xl mx-auto mt-28 grid lg:grid-cols-2 gap-10 items-start'>
           <div className='rounded-4xl border border-white/10 bg-white/3 backdrop-blur-2xl p-10 shadow-[0_30px_100px_rgba(0,0,0,0.35)]'>
             <h2 className='text-4xl font-semibold tracking-tight'>What makes it different?</h2>
             <ul className='mt-8 space-y-5 text-white/65 leading-8'>
-              <li>• Not just answers — structured thinking.</li>
-              <li>• Not just speed — thoughtful balance.</li>
-              <li>• Not just opinions — multiple perspectives.</li>
-              <li>• Not just information — judgement support.</li>
-              <li>• Built for students, professionals, founders, and curious minds.</li>
+              {DIFFERENTIATORS.map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
             </ul>
           </div>
           <div>

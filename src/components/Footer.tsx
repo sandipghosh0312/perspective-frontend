@@ -1,6 +1,7 @@
 import { useAuth } from "@clerk/clerk-react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { FOOTER_PRODUCT_LINKS, FOOTER_COMPANY_LINKS, FOOTER_LEGAL_LINKS } from "#/constants";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -71,12 +72,7 @@ const Footer = () => {
             <h3 className="text-white font-medium mb-5">Product</h3>
 
             <ul className="space-y-3">
-              {[
-                ["How it works", "/how-it-works"],
-                ["Examples", "/examples"],
-                ["Pricing", "/pricing"],
-                ["FAQ", "/faq"],
-              ].map(([name, link]) => (
+              {FOOTER_PRODUCT_LINKS.map(([name, link]) => (
                 <li key={name}>
                   <a
                     href={link}
@@ -94,12 +90,7 @@ const Footer = () => {
             <h3 className="text-white font-medium mb-5">Company</h3>
 
             <ul className="space-y-3">
-              {[
-                ["About", "/about"],
-                ["Careers", "/careers"],
-                ["Contact", "/contact"],
-                ["Sitemap", "/sitemap"],
-              ].map(([name, link]) => (
+              {FOOTER_COMPANY_LINKS.map(([name, link]) => (
                 <li key={name}>
                   <a
                     href={link}
@@ -117,12 +108,7 @@ const Footer = () => {
             <h3 className="text-white font-medium mb-5">Legal</h3>
 
             <ul className="space-y-3">
-              {[
-                ["Privacy Policy", "/privacy-policy"],
-                ["Terms of Use", "/terms-of-service"],
-                ["Cookie Policy", "/cookie-policy"],
-                ["Disclaimer", "/disclaimer"],
-              ].map(([name, link]) => (
+              {FOOTER_LEGAL_LINKS.map(([name, link]) => (
                 <li key={name}>
                   <a
                     href={link}
