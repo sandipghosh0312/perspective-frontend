@@ -1,11 +1,13 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { FEATURES_LIST, USE_CASES_GRID, CORE_ENGINE_POINTS } from '#/constants';
+import { useAuth } from '@clerk/clerk-react';
 
 export const Route = createFileRoute('/features')({
   component: RouteComponent,
 })
 
 function RouteComponent() {
+  const { isSignedIn } = useAuth();
   return (
     <main className='min-h-screen bg-[#050505] text-white overflow-hidden'>
       <div className='absolute inset-0 pointer-events-none'>
@@ -19,8 +21,8 @@ function RouteComponent() {
           <h1 className='text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[0.92] max-w-5xl mx-auto'>Built for people who want to think better.</h1>
           <p className='mt-8 text-xl text-white/65 max-w-3xl mx-auto leading-9'>Perspective transforms questions into structured clarity. Designed to reduce bias, challenge echo chambers, and help you make higher-quality decisions.</p>
           <div className='mt-12 flex flex-wrap items-center justify-center gap-4'>
-            <button className='px-6 py-3 rounded-full bg-white text-black font-medium hover:scale-[1.02] transition'>Get Started</button>
-            <button className='px-6 py-3 rounded-full border border-white/10 text-white/80 hover:bg-white/4 transition'>See Examples</button>
+            <Link to={isSignedIn ? '/' : '/signup'} className='px-6 py-3 rounded-full bg-white text-black font-medium hover:scale-[1.02] transition'>Get Started</Link>
+            <Link to='/examples' className='px-6 py-3 rounded-full border border-white/10 text-white/80 hover:bg-white/4 transition'>See Examples</Link>
           </div>
         </section>
         <section className='max-w-6xl mx-auto mt-24 grid lg:grid-cols-3 gap-6'>
@@ -54,9 +56,9 @@ function RouteComponent() {
               <h2 className='mt-4 text-4xl font-semibold tracking-tight'>In a world of noise, judgement is leverage.</h2>
               <p className='mt-6 text-white/70 leading-8'>Information is abundant. Wisdom is scarce. Perspective helps users turn complexity into clarity and reaction into reflection.</p>
             </div>
-            <div className='lg:text-right'>
+            <Link to={isSignedIn ? '/' : '/signup'} className='lg:text-right'>
               <button className='px-6 py-3 rounded-full bg-white text-black font-medium hover:scale-[1.02] transition'>Try Perspective</button>
-            </div>
+            </Link>
           </div>
         </section>
         <section className='max-w-6xl mx-auto mt-28 text-center'>

@@ -50,17 +50,17 @@ const Footer = () => {
             <div className="mt-6 flex items-center gap-3">
 
               {[
-                Twitter,
-                Github,
-                Linkedin,
-                Mail
-              ].map((Icon, i) => (
+                {icon: Twitter, href: "#"},
+                {icon: Github, href: "https://github.com/PerspectiveAI-App"},
+                {icon: Linkedin, href: "#"},
+                {icon: Mail, href: "mailto:perspectiveapp.ai@gmail.com"}
+              ].map((social, i) => (
                 <a
                   key={i}
-                  href="#"
+                  href={social.href}
                   className="w-10 h-10 rounded-xl border border-white/10 bg-white/2 flex items-center justify-center text-white/45 hover:text-white hover:bg-white/5 transition-all duration-300"
                 >
-                  <Icon className="w-4 h-4" />
+                  <social.icon className="w-4 h-4" />
                 </a>
               ))}
 

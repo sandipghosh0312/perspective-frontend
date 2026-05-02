@@ -3,7 +3,9 @@
 
 @import 'tw-animate-css';
 
-/* Rest of your styles... */
+html {
+  background-color: #050505;
+}
 
 .nav-item {
   cursor: pointer;
