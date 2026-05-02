@@ -29,7 +29,7 @@ function RouteComponent() {
                 <li key={i}>{feature}</li>
               ))}
             </ul>
-            <button className='mt-10 w-full py-3 rounded-full border border-white/10 hover:bg-white/4 transition'>Get Started</button>
+            <button className='cursor-pointer mt-10 w-full py-3 rounded-full border border-white/10 hover:bg-white/4 transition'>Get Started</button>
           </div>
           {/* Pro Plan */}
           <div className='rounded-4xl border border-[#6b4d3c]/40 bg-linear-to-b from-[#201713] to-[#0d0d0d] backdrop-blur-2xl p-8 shadow-[0_35px_120px_rgba(0,0,0,0.45)] relative overflow-hidden'>
@@ -42,7 +42,7 @@ function RouteComponent() {
                 <li key={i}>{feature}</li>
               ))}
             </ul>
-            <button className='mt-10 w-full py-3 rounded-full bg-white text-black font-medium hover:scale-[1.02] transition'>Upgrade to Pro</button>
+            <button className='cursor-pointer mt-10 w-full py-3 rounded-full bg-white text-black font-medium hover:scale-[1.02] transition'>Upgrade to Pro</button>
           </div>
           {/* Team Plan */}
           <div className='rounded-4xl border border-white/10 bg-white/3 backdrop-blur-2xl p-8 shadow-[0_25px_80px_rgba(0,0,0,0.28)]'>
@@ -54,7 +54,9 @@ function RouteComponent() {
                 <li key={i}>{feature}</li>
               ))}
             </ul>
-            <button className='mt-10 w-full py-3 rounded-full border border-white/10 hover:bg-white/4sition'>Contact Sales</button>
+            <a href="/contact-sales" className='block'>
+              <button className='cursor-pointer mt-10 w-full py-3 rounded-full border border-white/10 hover:bg-white/4 transition'>Contact Sales</button>
+            </a>
           </div>
         </section>
         <section className='max-w-6xl mx-auto mt-28 grid lg:grid-cols-2 gap-10'>
