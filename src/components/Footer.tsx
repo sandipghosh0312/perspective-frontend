@@ -50,9 +50,9 @@ const Footer = () => {
             <div className="mt-6 flex items-center gap-3">
 
               {[
-                {icon: Twitter, href: "#"},
+                {icon: Twitter, href: "https://x.com/apperspective"},
                 {icon: Github, href: "https://github.com/PerspectiveAI-App"},
-                {icon: Linkedin, href: "#"},
+                {icon: Linkedin, href: "https://www.linkedin.com/company/ai-perspective"},
                 {icon: Mail, href: "mailto:perspectiveapp.ai@gmail.com"}
               ].map((social, i) => (
                 <a
