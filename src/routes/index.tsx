@@ -309,6 +309,7 @@ function Home() {
 
             </div>
           </section>
+          
 
           {/* HOW IT WORKS */}
           <section className="max-w-7xl mx-auto px-6 md:px-10 py-24">
@@ -336,26 +337,36 @@ function Home() {
             <div className="grid md:grid-cols-3 gap-6">
 
               {[
-                ["01", "Enter a topic"],
-                ["02", "AI examines both sides"],
-                ["03", "Think with clarity"],
-              ].map(([num, title], i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 26 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15 }}
-                  whileHover={{ y: -8 }}
-                  className="rounded-3xl border border-white/10 bg-white/3 backdrop-blur-xl p-8 shadow-[0_20px_60px_rgba(0,0,0,0.35)]"
-                >
-                  <p className="text-[#8a6f5e] text-sm mb-4">{num}</p>
-                  <h3 className="text-xl font-semibold mb-3">{title}</h3>
-                  <p className="text-white/50 leading-7">
-                    Structured reasoning designed for better decisions.
-                  </p>
-                </motion.div>
-              ))}
+  {
+    num: "01",
+    title: "Enter a topic",
+    description: "Pose any question, idea, or debate you want to explore deeper.",
+  },
+  {
+    num: "02", 
+    title: "AI examines both sides",
+    description: "Our system maps arguments, identifies blind spots, and structures multiple viewpoints.",
+  },
+  {
+    num: "03",
+    title: "Think with clarity",
+    description: "Review balanced insights, challenge assumptions, and make more informed decisions.",
+  },
+].map(({ num, title, description }, i) => (
+  <motion.div
+    key={i}
+    initial={{ opacity: 0, y: 26 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ delay: i * 0.15 }}
+    whileHover={{ y: -8 }}
+    className="rounded-3xl border border-white/10 bg-white/3 backdrop-blur-xl p-8 shadow-[0_20px_60px_rgba(0,0,0,0.35)]"
+  >
+    <p className="text-[#8a6f5e] text-sm mb-4">{num}</p>
+    <h3 className="text-xl font-semibold mb-3">{title}</h3>
+    <p className="text-white/50 leading-7">{description}</p>
+  </motion.div>
+))}
 
             </div>
           </section>
